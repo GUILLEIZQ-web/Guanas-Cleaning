@@ -1,0 +1,21 @@
+---
+---
+{%- assign photos = site.static_files | sort: "name" | reverse -%}
+[
+{%- assign separator = "" -%}
+{%- assign extensions = ".avif,.gif,.jpeg,.jpg,.png,.webp" | split: "," -%}
+{%- for photo in photos -%}
+  {%- assign ext = photo.extname | downcase -%}
+  {%- if photo.path contains "/galeria/" and extensions contains ext -%}
+    {%- assign filename = photo.path | remove_first: "/galeria/" -%}
+    {%- assign candidate = "/galeria/" | append: filename -%}
+    {%- unless filename contains "/" -%}
+      {%- if candidate == photo.path -%}
+        {{- separator -}}{{- filename | jsonify -}}
+        {%- assign separator = "," -%}
+      {%- endif -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+]
+

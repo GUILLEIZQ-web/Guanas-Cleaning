@@ -31,5 +31,41 @@
 <div class="contact-buttons"><a class="btn" href="https://wa.me/50688486654?text=Hola%2C%20Guana%27s%20Cleaning.%20Quiero%20consultar%20por%20sus%20servicios%20y%20pedir%20una%20cotizaci%C3%B3n." aria-label="WhatsApp al +506 8848 6654"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a9 9 0 0 1-13.6 7.8L3 20.5l1.2-4.1A9 9 0 1 1 21 11.5Z"/><path d="M9 8c-2 2 3 7 5 6l1-1-2-1-1 1-2-2 1-1-1-2Z"/></svg>+506 8848 6654</a><a class="btn" href="https://wa.me/50662941225?text=Hola%2C%20Guana%27s%20Cleaning.%20Quiero%20consultar%20por%20sus%20servicios%20y%20pedir%20una%20cotizaci%C3%B3n." aria-label="WhatsApp al +506 6294 1225"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a9 9 0 0 1-13.6 7.8L3 20.5l1.2-4.1A9 9 0 1 1 21 11.5Z"/><path d="M9 8c-2 2 3 7 5 6l1-1-2-1-1 1-2-2 1-1-1-2Z"/></svg>+506 6294 1225</a></div></div></div></section>
 </main>
 <footer class="footer dark"><div class="wrap"><span>Guana's Cleaning</span><span>Vista de prueba</span></div></footer>
+<script>
+(() => {
+  const gallery = document.querySelector('.gallery');
+  const formats = /\.(?:avif|gif|jpe?g|png|webp)$/i;
+  if (!gallery || !/^https?:$/.test(window.location.protocol)) return;
+
+  const catalog = new URL('galeria/fotos.json', document.baseURI);
+  fetch(catalog, { cache: 'no-cache' })
+    .then(response => {
+      if (!response.ok) return [];
+      return response.json();
+    })
+    .then(files => {
+      if (!Array.isArray(files)) return;
+      const photos = document.createDocumentFragment();
+      for (const name of files) {
+        if (typeof name !== 'string' || /[\\/]/.test(name) || !formats.test(name)) continue;
+        const caption = name.replace(formats, '').replace(/^\d{4}-\d{2}-\d{2}[-_ ]+/, '')
+          .replace(/[-_]+/g, ' ').trim() || 'Foto de un trabajo de Guana’s Cleaning';
+        const card = document.createElement('figure');
+        const image = document.createElement('img');
+        const label = document.createElement('figcaption');
+        image.loading = 'lazy';
+        image.alt = caption;
+        image.src = new URL(encodeURIComponent(name), catalog).href;
+        label.textContent = caption;
+        image.addEventListener('error', () => card.remove(), { once: true });
+        card.append(image, label);
+        photos.append(card);
+      }
+      gallery.prepend(photos);
+    })
+    .catch(() => {});
+})();
+
+</script>
 </body>
 </html>
